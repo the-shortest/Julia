@@ -1,0 +1,480 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>1000 fois oui</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@500;700&display=swap" rel="stylesheet">
+  <script
+    src="https://unpkg.com/@lottiefiles/dotlottie-wc@latest/dist/dotlottie-wc.js"
+    type="module">
+</script>
+  <style>
+    :root {
+      --rose-clair: #ffe4ed;
+      --rose: #ff6fa8;
+      --rose-fonce: #e91e63;
+      --blanc: #ffffff;
+      --text: #611d38;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      min-height: 100vh;
+      background: radial-gradient(circle at top, rgba(255, 255, 255, 0.95), rgba(255, 182, 193, 0.35)),
+                  linear-gradient(180deg, #fff0f8 0%, #ffd6e7 45%, #ffb2d2 100%);
+      color: var(--text);
+      font-family: 'Dancing Script', 'Poppins', cursive;
+      overflow: hidden;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 1rem;
+    }
+
+    .hearts {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      overflow: hidden;
+    }
+
+    .heart {
+      position: absolute;
+      font-size: 1.5rem;
+      color: rgba(255, 105, 180, 0.9);
+      opacity: 0;
+      animation: float 8s linear infinite;
+      filter: drop-shadow(0 0 12px rgba(255, 255, 255, 0.8));
+    }
+
+    @keyframes float {
+      0% { transform: translateY(0) scale(1); opacity: 0; }
+      10% { opacity: 1; }
+      50% { opacity: 0.95; }
+      100% { transform: translateY(-140vh) scale(1.5); opacity: 0; }
+    }
+
+    .love-card {
+      position: relative;
+      z-index: 1;
+      width: min(560px, 100%);
+      padding: 2rem;
+      border-radius: 32px;
+      background: rgba(255, 255, 255, 0.92);
+      border: 2px solid rgba(255, 182, 193, 0.8);
+      box-shadow: 0 20px 80px rgba(204, 84, 128, 0.15);
+      text-align: center;
+      backdrop-filter: blur(12px);
+    }
+
+    .love-card::before {
+      content: '💕';
+      position: absolute;
+      top: -18px;
+      left: 50%;
+      transform: translateX(-50%);
+      font-size: 3rem;
+      opacity: 0.35;
+    }
+
+    .love-card h1 {
+      font-size: clamp(2rem, 4vw, 3.4rem);
+      line-height: 1.05;
+      margin-bottom: 1rem;
+      letter-spacing: 0.02em;
+    }
+
+    .love-card p {
+      font-size: 1.05rem;
+      margin-bottom: 1.8rem;
+      color: #7c3560;
+      line-height: 1.8;
+    }
+
+    .count {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      margin-bottom: 1.8rem;
+      padding: 0.75rem 1rem;
+      border-radius: 999px;
+      background: rgba(255, 192, 203, 0.3);
+      color: var(--rose-fonce);
+      font-weight: 700;
+      border: 1px dashed rgba(255, 105, 180, 0.45);
+    }
+
+    .btn-group {
+      display: grid;
+      gap: 1rem;
+      grid-template-columns: repeat(2, minmax(120px, 1fr));
+      justify-items: center;
+      margin-top: 0.5rem;
+    }
+
+    .btn {
+      width: 100%;
+      max-width: 220px;
+      border: none;
+      border-radius: 999px;
+      padding: 1rem 1.3rem;
+      font-size: 1.05rem;
+      cursor: pointer;
+      transition: transform 0.25s ease, box-shadow 0.25s ease, background 0.25s ease, width 0.25s ease;
+      box-shadow: 0 12px 30px rgba(233, 30, 99, 0.18);
+      font-weight: 700;
+    }
+
+    .fullwide {
+      grid-column: 1 / -1;
+      max-width: none;
+    }
+
+    .btn:hover {
+      transform: translateY(-3px) scale(1.02);
+    }
+
+    .yes {
+      background: linear-gradient(135deg, #ff80ab, #ff4081);
+      color: white;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.6rem;
+      letter-spacing: 0.02em;
+      box-shadow: 0 0 24px rgba(255, 255, 255, 0.95), 0 0 40px rgba(255, 64, 129, 0.65);
+      animation: glow 2s ease-in-out infinite alternate;
+    }
+
+    .yes .icon {
+      font-size: 1.2rem;
+      animation: beat 1s ease infinite;
+    }
+
+    @keyframes beat {
+      0%, 100% { transform: scale(1); }
+      50% { transform: scale(1.2); }
+    }
+
+    @keyframes glow {
+      from { box-shadow: 0 0 20px rgba(255, 255, 255, 0.8), 0 0 30px rgba(255, 64, 129, 0.55); }
+      to { box-shadow: 0 0 28px rgba(255, 255, 255, 1), 0 0 48px rgba(255, 64, 129, 0.8); }
+    }
+
+    .no {
+      background: #fff5f9;
+      color: #d81b60;
+      border: 2px solid rgba(255, 105, 180, 0.4);
+      position: relative;
+    }
+
+    .overlay {
+      position: absolute;
+      inset: 0;
+      z-index: 10;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: radial-gradient(circle at center, rgba(255,255,255,0.95), rgba(255,192,203,0.95) 45%, rgba(255,105,180,0.95) 100%);
+      overflow: hidden;
+      transition: opacity 0.6s ease, visibility 0.6s ease;
+      opacity: 0;
+      visibility: hidden;
+    }
+
+    .overlay.visible {
+      opacity: 1;
+      visibility: visible;
+      animation: overlay-appear 0.6s ease forwards;
+    }
+
+    @keyframes overlay-appear {
+      from { opacity: 0; transform: scale(0.95); }
+      to { opacity: 1; transform: scale(1); }
+    }
+
+    .flower {
+      position: absolute;
+      opacity: 0;
+      animation: flower-sprout 2s ease forwards;
+    }
+
+    @keyframes flower-sprout {
+      0% { transform: translateY(0) rotate(0deg) scale(0.9); opacity: 0; }
+      20% { opacity: 1; }
+      100% { transform: translateY(-140vh) rotate(360deg) scale(1.1); opacity: 0; }
+    }
+
+    .end-scene {
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 1.4rem;
+      text-align: center;
+      padding: 2rem;
+      width: 100%;
+      height: 100%;
+      background: rgba(255, 245, 250, 0.9);
+      overflow: hidden;
+    }
+
+    .end-scene video {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      z-index: 0;
+      opacity: 0.95;
+    }
+
+    .scene {
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 1rem;
+      z-index: 1;
+      text-shadow: 0 0 18px rgba(255, 255, 255, 0.9), 0 0 24px rgba(233, 30, 99, 0.35);
+    }
+
+    .couple-emoji {
+      font-size: clamp(4rem, 10vw, 8rem);
+      animation: flower-dance 2s ease infinite alternate;
+    }
+
+    @keyframes flower-dance {
+      from { transform: translateY(0) scale(1); }
+      to { transform: translateY(-10px) scale(1.05); }
+    }
+
+    .end-message {
+      font-size: clamp(2rem, 5vw, 3.4rem);
+      color: #9b0d57;
+      letter-spacing: 0.02em;
+      line-height: 1.05;
+      z-index: 2;
+    }
+
+    .end-flowers {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      overflow: hidden;
+      z-index: 0;
+    }
+
+    .end-flower {
+      position: absolute;
+      font-size: 24px;
+      opacity: 0;
+      animation: end-float 6s linear infinite;
+    }
+
+    @keyframes end-float {
+      0% { transform: translateY(120%) rotate(0deg); opacity: 0; }
+      10% { opacity: 1; }
+      90% { opacity: 1; }
+      100% { transform: translateY(-120%) rotate(360deg); opacity: 0; }
+    }
+
+    .no.warning {
+      animation: shake 0.3s ease;
+    }
+
+    @keyframes shake {
+      0% { transform: translateX(0); }
+      25% { transform: translateX(-6px); }
+      50% { transform: translateX(6px); }
+      75% { transform: translateX(-4px); }
+      100% { transform: translateX(0); }
+    }
+
+    .footer {
+      margin-top: 1.8rem;
+      color: #b83973;
+      font-size: 0.95rem;
+    }
+
+    .hidden {
+      opacity: 0;
+      pointer-events: none;
+    }
+  </style>
+</head>
+<body>
+  <div class="hearts" aria-hidden="true"></div>
+  <article class="love-card">
+    <h1>Veux-tu accepter 1000 fois<br> d'être ma copine ?</h1>
+    <p>J’ai préparé cette petite question avec tout mon cœur. Choisis bien, car je n’arrête pas de penser à toi.</p>
+    <div class="count">1000 fois oui 💖</div>
+    <div class="btn-group">
+      <button id="yes-btn" class="btn yes" type="button">
+        <span class="icon">❤️</span>
+        OUI, 1000 fois
+      </button>
+      <button id="no-btn" class="btn no" type="button">Non</button>
+    </div>
+    <p class="footer">Le seul vrai choix est d’aimer encore plus.</p>
+  </article>
+  <div id="flower-overlay" class="overlay hidden" aria-hidden="true"></div>
+  <div id="end-scene" class="overlay hidden" aria-hidden="true">
+    <div class="end-scene">
+      <video id="hug-video" autoplay muted loop playsinline>
+        <source src="hug.mp4" type="video/mp4">
+        Ta vidéo de câlin n'a pas pu être chargée.
+      </video>
+      <div class="scene">
+    <dotlottie-wc
+        src="https://lottie.host/ded7cbef-0d1b-4525-9059-04102f128766/XQNV8rDIry.lottie"
+        style="width: 300px;height: 300px"
+        autoplay
+        loop
+>   </dotlottie-wc>
+        <p class="end-message">Je t'aime Julia</p>
+      </div>
+      <div id="end-flowers" class="end-flowers" aria-hidden="true"></div>
+    </div>
+  </div>
+
+  <script>
+    const noBtn = document.getElementById('no-btn');
+    const yesBtn = document.getElementById('yes-btn');
+    const card = document.querySelector('.love-card');
+    const heartContainer = document.querySelector('.hearts');
+    const pleadings = [
+      "S'il te plaît...",
+      "Ne me dis pas non...",
+      "Reviens ici, mon cœur...",
+      "Je t'en supplie...",
+      "Laisse-moi encore espérer..."
+    ];
+    let pleaIndex = 0;
+    let noClickCount = 0;
+    let noX = 0;
+    let noY = 0;
+
+    function clamp(value, min, max) {
+      return Math.min(Math.max(value, min), max);
+    }
+
+    function createFloatingHearts(count) {
+      for (let i = 0; i < count; i += 1) {
+        const heart = document.createElement('span');
+        heart.className = 'heart';
+        heart.textContent = '♥';
+        const size = 12 + Math.random() * 22;
+        const duration = 6 + Math.random() * 6;
+        const delay = -Math.random() * 8;
+        heart.style.left = `${Math.random() * 100}%`;
+        heart.style.top = `${100 + Math.random() * 40}%`;
+        heart.style.fontSize = `${size}px`;
+        heart.style.animationDuration = `${duration}s`;
+        heart.style.animationDelay = `${delay}s`;
+        heart.style.opacity = Math.random() * 0.6 + 0.4;
+        heartContainer.appendChild(heart);
+      }
+    }
+
+    function moveNoButton() {
+      noClickCount += 1;
+      const deltaX = Math.random() * 40 - 20;
+      const deltaY = Math.random() * 30 - 15;
+      noX = clamp(noX + deltaX, -36, 36);
+      noY = clamp(noY + deltaY, -24, 24);
+      noBtn.style.transform = `translate(${noX}px, ${noY}px)`;
+      noBtn.classList.add('warning');
+      setTimeout(() => noBtn.classList.remove('warning'), 300);
+      yesBtn.style.transform = 'scale(1.12)';
+      setTimeout(() => yesBtn.style.transform = 'scale(1)', 200);
+      noBtn.textContent = pleadings[pleaIndex];
+      pleaIndex = (pleaIndex + 1) % pleadings.length;
+      if (noClickCount >= 4) {
+        noBtn.textContent = "Je t'en supplie, ne choisis pas ça...";
+      }
+      if (noClickCount === 5) {
+        noBtn.style.display = 'none';
+        yesBtn.classList.add('fullwide');
+      }
+    }
+
+    function createFlowerOverlay() {
+      const flowerTypes = ['🌸', '🌺', '💮', '🌼'];
+      const overlay = document.getElementById('flower-overlay');
+      overlay.innerHTML = '';
+      for (let i = 0; i < 28; i += 1) {
+        const flower = document.createElement('span');
+        flower.className = 'flower';
+        flower.textContent = flowerTypes[Math.floor(Math.random() * flowerTypes.length)];
+        flower.style.left = `${2 + Math.random() * 96}%`;
+        flower.style.top = `${90 + Math.random() * 15}%`;
+        flower.style.fontSize = `${16 + Math.random() * 26}px`;
+        flower.style.animationDelay = `${Math.random() * 0.4}s`;
+        flower.style.animationDuration = `${1.8 + Math.random() * 0.8}s`;
+        overlay.appendChild(flower);
+      }
+    }
+
+    function createEndFlowers() {
+      const flowerTypes = ['🌸', '🌺', '💮', '🌼'];
+      const container = document.getElementById('end-flowers');
+      for (let i = 0; i < 24; i += 1) {
+        const flower = document.createElement('span');
+        flower.className = 'end-flower';
+        flower.textContent = flowerTypes[Math.floor(Math.random() * flowerTypes.length)];
+        flower.style.left = `${Math.random() * 100}%`;
+        flower.style.fontSize = `${18 + Math.random() * 20}px`;
+        flower.style.animationDelay = `${Math.random() * 3}s`;
+        flower.style.animationDuration = `${5 + Math.random() * 5}s`;
+        flower.style.opacity = `${0.6 + Math.random() * 0.4}`;
+        container.appendChild(flower);
+      }
+    }
+
+    function showEndScene() {
+      const overlay = document.getElementById('flower-overlay');
+      const endScene = document.getElementById('end-scene');
+      createFlowerOverlay();
+      overlay.classList.remove('hidden');
+      overlay.classList.add('visible');
+      document.body.style.overflow = 'hidden';
+
+      setTimeout(() => {
+        overlay.classList.remove('visible');
+        overlay.classList.add('hidden');
+        endScene.classList.remove('hidden');
+        endScene.classList.add('visible');
+      }, 2200);
+    }
+
+    function handleNoClick() {
+      moveNoButton();
+    }
+
+    noBtn.addEventListener('click', handleNoClick);
+
+    yesBtn.addEventListener('click', () => {
+      yesBtn.textContent = '💘 Oui, toujours 💘';
+      yesBtn.style.transform = 'scale(1.08)';
+      showEndScene();
+      setTimeout(() => {
+        yesBtn.textContent = '❤️ OUI, 1000 fois';
+        yesBtn.style.transform = 'scale(1)';
+      }, 1200);
+    });
+
+    createFloatingHearts(24);
+    createEndFlowers();
+  </script>
+</body>
+</html>
